@@ -1,0 +1,436 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-family-display: "Playfair Display", serif;
+  --font-family-body: "Inter", sans-serif;
+  --font-family-sans: var(--font-family-body);
+
+  /* Hotel-themed color palette - Deep Navy & Gold */
+  --color-background: oklch(98% 0.01 240);
+  --color-foreground: oklch(20% 0.05 240);
+
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(20% 0.05 240);
+
+  --color-popover: oklch(100% 0 0);
+  --color-popover-foreground: oklch(20% 0.05 240);
+
+  /* Deep Navy Blue - Primary */
+  --color-primary: oklch(35% 0.08 240);
+  --color-primary-foreground: oklch(98% 0.01 240);
+
+  /* Warm Gold - Secondary */
+  --color-secondary: oklch(65% 0.15 80);
+  --color-secondary-foreground: oklch(20% 0.05 240);
+
+  /* Muted backgrounds */
+  --color-muted: oklch(96% 0.01 240);
+  --color-muted-foreground: oklch(55% 0.02 240);
+
+  /* Accent - Lighter Gold */
+  --color-accent: oklch(75% 0.15 80);
+  --color-accent-foreground: oklch(20% 0.05 240);
+
+  --color-destructive: oklch(60% 0.2 25);
+  --color-destructive-foreground: oklch(98% 0.01 240);
+
+  --color-border: oklch(90% 0.01 240);
+  --color-input: oklch(90% 0.01 240);
+  --color-ring: oklch(35% 0.08 240);
+
+  /* Custom hotel colors */
+  --color-hotel-navy: oklch(35% 0.08 240);
+  --color-hotel-navy-dark: oklch(28% 0.08 240);
+  --color-hotel-navy-light: oklch(45% 0.08 240);
+  --color-hotel-gold: oklch(65% 0.15 80);
+  --color-hotel-gold-light: oklch(75% 0.15 80);
+  --color-hotel-gold-dark: oklch(55% 0.15 80);
+  --color-hotel-cream: oklch(96% 0.02 80);
+
+  /* Status colors */
+  --color-status-available: oklch(50% 0.15 150);
+  --color-status-occupied: oklch(50% 0.1 240);
+  --color-status-maintenance: oklch(65% 0.2 50);
+  --color-status-reserved: oklch(55% 0.2 300);
+  --color-status-cleaning: oklch(60% 0.15 210);
+
+  /* Border radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius: var(--radius-md);
+
+  /* Spacing scale (optional - Tailwind v4 has defaults) */
+  --spacing-card: 1.5rem;
+
+  /* Shadows */
+  --shadow-hotel-sm: 0 1px 2px 0 oklch(35% 0.08 240 / 0.05);
+  --shadow-hotel-md: 0 4px 6px -1px oklch(35% 0.08 240 / 0.1),
+    0 2px 4px -2px oklch(35% 0.08 240 / 0.1);
+  --shadow-hotel-lg: 0 10px 15px -3px oklch(35% 0.08 240 / 0.1),
+    0 4px 6px -4px oklch(35% 0.08 240 / 0.1);
+  --shadow-hotel-xl: 0 20px 25px -5px oklch(35% 0.08 240 / 0.1),
+    0 8px 10px -6px oklch(35% 0.08 240 / 0.1);
+  --shadow-gold: 0 4px 14px 0 oklch(65% 0.15 80 / 0.25);
+}
+
+/* Dark mode theme */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-background: oklch(18% 0.05 240);
+    --color-foreground: oklch(98% 0.01 240);
+
+    --color-card: oklch(20% 0.05 240);
+    --color-card-foreground: oklch(98% 0.01 240);
+
+    --color-popover: oklch(20% 0.05 240);
+    --color-popover-foreground: oklch(98% 0.01 240);
+
+    --color-primary: oklch(65% 0.15 80);
+    --color-primary-foreground: oklch(20% 0.05 240);
+
+    --color-secondary: oklch(38% 0.08 240);
+    --color-secondary-foreground: oklch(98% 0.01 240);
+
+    --color-muted: oklch(25% 0.05 240);
+    --color-muted-foreground: oklch(70% 0.02 240);
+
+    --color-accent: oklch(38% 0.08 240);
+    --color-accent-foreground: oklch(98% 0.01 240);
+
+    --color-destructive: oklch(45% 0.15 25);
+    --color-destructive-foreground: oklch(98% 0.01 240);
+
+    --color-border: oklch(25% 0.05 240);
+    --color-input: oklch(25% 0.05 240);
+    --color-ring: oklch(65% 0.15 80);
+  }
+}
+
+/* Base styles */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-display);
+  }
+}
+
+/* Component classes */
+@layer components {
+  .hotel-card {
+    background-color: var(--color-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hotel-md);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    transition: all 0.3s ease;
+  }
+
+  .hotel-card:hover {
+    box-shadow: var(--shadow-hotel-lg);
+  }
+
+  .hotel-stat-card {
+    background-color: var(--color-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hotel-md);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    padding: var(--spacing-card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hotel-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    opacity: 0.1;
+    transform: translate(50%, -50%);
+    background: linear-gradient(
+      135deg,
+      var(--color-hotel-gold),
+      var(--color-hotel-gold-light)
+    );
+  }
+
+  .hotel-button-gold {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+    font-weight: 500;
+    box-shadow: var(--shadow-hotel-md);
+    transition: all 0.3s ease;
+  }
+
+  .hotel-button-gold:hover {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .hotel-button-navy {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-weight: 500;
+    box-shadow: var(--shadow-hotel-md);
+    transition: all 0.3s ease;
+  }
+
+  .hotel-button-navy:hover {
+    opacity: 0.9;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .status-available {
+    background-color: oklch(92% 0.1 150);
+    color: oklch(35% 0.15 150);
+  }
+
+  .status-occupied {
+    background-color: oklch(92% 0.05 240);
+    color: oklch(35% 0.1 240);
+  }
+
+  .status-maintenance {
+    background-color: oklch(92% 0.1 50);
+    color: oklch(40% 0.2 50);
+  }
+
+  .status-reserved {
+    background-color: oklch(92% 0.1 300);
+    color: oklch(35% 0.2 300);
+  }
+
+  .status-cleaning {
+    background-color: oklch(92% 0.1 210);
+    color: oklch(35% 0.15 210);
+  }
+
+  .table-header {
+    background-color: color-mix(in srgb, var(--color-muted) 50%, transparent);
+    color: var(--color-muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .form-section {
+    background-color: var(--color-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    padding: var(--spacing-card);
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    font-family: var(--font-family-display);
+  }
+
+  .page-subtitle {
+    color: var(--color-muted-foreground);
+    margin-top: 0.25rem;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      var(--color-hotel-gold),
+      var(--color-hotel-gold-light)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(
+      135deg,
+      var(--color-hotel-navy),
+      var(--color-hotel-navy-light)
+    );
+  }
+
+  .bg-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      var(--color-hotel-gold),
+      var(--color-hotel-gold-light)
+    );
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(
+      135deg,
+      var(--color-hotel-navy-dark) 0%,
+      oklch(38% 0.08 240) 50%,
+      color-mix(in srgb, var(--color-hotel-gold) 30%, transparent) 100%
+    );
+  }
+
+  .shadow-hotel {
+    box-shadow: var(--shadow-hotel-lg);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-pulse-gold {
+    animation: pulseGold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGold {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-hotel-gold) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px
+      color-mix(in srgb, var(--color-hotel-gold) 0%, transparent);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-muted) 30%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(
+    in srgb,
+    var(--color-muted-foreground) 30%,
+    transparent
+  );
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-muted-foreground) 50%,
+    transparent
+  );
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background-color: white;
+    color: black;
+  }
+}
