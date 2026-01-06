@@ -7,6 +7,8 @@ const userRoutes = require("./users");
 const customerRoutes = require("./customers");
 const roomRoutes = require("./rooms");
 const bookingRoutes = require("./bookings");
+const invoiceRoutes = require("./invoices");
+const paymentRoutes = require("./payments");
 
 // Mount routes
 router.use("/auth", authRoutes);
@@ -14,6 +16,8 @@ router.use("/users", userRoutes);
 router.use("/customers", customerRoutes);
 router.use("/rooms", roomRoutes);
 router.use("/bookings", bookingRoutes);
+router.use("/invoices", invoiceRoutes);
+router.use("/payments", paymentRoutes);
 
 // Health check
 router.get("/health", (req, res) => {
